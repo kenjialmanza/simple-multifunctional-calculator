@@ -1,26 +1,43 @@
 #include <iostream>
 
 int main() {
-    // 1. Create variables to hold the two inputs and the final answer
     double firstNumber;
     double secondNumber;
     double result;
+    char operation;
 
-    std::cout << "=== Simple Addition Calculator ===\n\n";
+    std::cout << "=== Smart Calculator ===\n\n";
 
-    // 2. Get the first number from the user
     std::cout << "Enter the first number: ";
     std::cin >> firstNumber;
 
-    // 3. Get the second number from the user
+    std::cout << "Enter an operator (+, -, *, /): ";
+    std::cin >> operation;
+
     std::cout << "Enter the second number: ";
     std::cin >> secondNumber;
 
-    // 4. Perform the addition math and store it in 'result'
-    result = firstNumber + secondNumber;
-
-    // 5. Display the final equation and answer
-    std::cout << "\nResult: " << firstNumber << " + " << secondNumber << " = " << result << "\n";
+    // The logic checks which operator was typed
+    if (operation == '+') {
+        result = firstNumber + secondNumber;
+        std::cout << "\nResult: " << firstNumber << " + " << secondNumber << " = " << result << "\n";
+    } 
+    else if (operation == '-') {
+        result = firstNumber - secondNumber;
+        std::cout << "\nResult: " << firstNumber << " - " << secondNumber << " = " << result << "\n";
+    } 
+    else if (operation == '*') {
+        result = firstNumber * secondNumber; // Clean multiplication using *
+        std::cout << "\nResult: " << firstNumber << " * " << secondNumber << " = " << result << "\n";
+    } 
+    else if (operation == '/') {
+        result = firstNumber / secondNumber; // Clean division using /
+        std::cout << "\nResult: " << firstNumber << " / " << secondNumber << " = " << result << "\n";
+    } 
+    else {
+        // This runs if the user types something weird like 'X' or 'hello'
+        std::cout << "\nError: Invalid operator entered!\n";
+    }
 
     return 0;
 }
